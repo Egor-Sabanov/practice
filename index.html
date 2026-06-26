@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="ru">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>LiveCast — Агронаучные трансляции СКСОС</title>
+		<link rel="stylesheet" href="./style/reset.css">
+		<link rel="stylesheet" href="./style/style.css">
+		<link
+			rel="stylesheet"
+			href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+		/>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+			rel="stylesheet"
+		/>
+	</head>
+	<body>
+		<!-- ===== HEADER ===== -->
+		<header>
+			<div class="header-inner">
+				<div class="logo">
+					<i class="fas fa-seedling"></i> LiveCast
+					<span>СКСОС</span>
+				</div>
+				<div class="search-wrap">
+					<i class="fas fa-search"></i>
+					<input
+						type="text"
+						id="searchInput"
+						placeholder="Поиск мероприятий..."
+					/>
+				</div>
+				<div class="header-actions">
+					<button id="notifBtn" aria-label="Уведомления">
+						<i class="fas fa-bell"></i>
+					</button>
+					<button class="theme-toggle" id="themeToggle">🌙</button>
+					<button class="burger" id="burgerBtn">
+						<span></span><span></span><span></span>
+					</button>
+				</div>
+			</div>
+		</header>
+
+		<!-- ===== MOBILE NAV ===== -->
+		<div class="mobile-nav" id="mobileNav">
+			<a href="#" data-tab="home"><i class="fas fa-home"></i> Главная</a>
+			<a href="#" data-tab="favorites"
+				><i class="fas fa-heart"></i> Избранное</a
+			>
+			<a href="#" data-tab="history"><i class="fas fa-history"></i> История</a>
+			<a href="#" data-tab="gallery"><i class="fas fa-images"></i> Галерея</a>
+		</div>
+
+		<!-- ===== MAIN ===== -->
+		<main class="container">
+			<section class="tab-content active" id="tab-home">
+				<div
+					style="
+						display: flex;
+						justify-content: space-between;
+						align-items: center;
+						margin: 16px 0;
+					"
+				>
+					<h2>Научные трансляции</h2>
+					<span id="liveCount" style="color: var(--text-secondary)"
+						>0 онлайн</span
+					>
+				</div>
+				<div class="streams-grid" id="streamsGrid"></div>
+
+				<!-- ===== 3D ГАЛЕРЕЯ ===== -->
+				<div class="gallery-section" id="gallerySection">
+					<h2>Фотогалерея</h2>
+					<div class="gallery-wrap">
+						<div class="carousel" id="carousel3d"></div>
+					</div>
+					<div class="gallery-controls">
+						<button id="prevGal">
+							<i class="fas fa-chevron-left"></i> Назад
+						</button>
+						<button id="nextGal">
+							Вперёд <i class="fas fa-chevron-right"></i>
+						</button>
+					</div>
+				</div>
+			</section>
+
+			<section class="tab-content" id="tab-favorites">
+				<h2>Избранные мероприятия</h2>
+				<div class="streams-grid" id="favoritesGrid"></div>
+			</section>
+
+			<section class="tab-content" id="tab-history">
+				<h2>История просмотров</h2>
+				<div class="streams-grid" id="historyGrid"></div>
+			</section>
+
+			<section class="tab-content" id="tab-gallery">
+				<h2>Фотогалерея</h2>
+				<p style="color: var(--text-secondary); margin-bottom: 20px">
+					Научные исследования, опытные поля, лаборатории СКСОС
+				</p>
+				<div class="gallery-wrap">
+					<div class="carousel" id="carousel3d_dup"></div>
+				</div>
+				<div class="gallery-controls">
+					<button id="prevGalDup">
+						<i class="fas fa-chevron-left"></i> Назад
+					</button>
+					<button id="nextGalDup">
+						Вперёд <i class="fas fa-chevron-right"></i>
+					</button>
+				</div>
+			</section>
+		</main>
+
+		<!-- ===== MODAL PLAYER ===== -->
+		<div class="modal" id="playerModal">
+			<div class="modal-content">
+				<div class="modal-header">
+					<h3 id="modalTitle">Название мероприятия</h3>
+					<button class="modal-close" id="closeModal">&times;</button>
+				</div>
+				<div class="streamer-panel" id="streamerPanel">
+					<div class="avatar" id="sAvatar">Г</div>
+					<div class="info">
+						<h4 id="sName">Докладчик</h4>
+						<span id="sMeta">Подписчиков: 0 • Поддержек: 0</span>
+					</div>
+					<button class="subscribe-btn" id="subBtn">Подписаться</button>
+				</div>
+				<div class="player-body">
+					<div class="video-wrapper">
+						<iframe
+							id="playerIframe"
+							src=""
+							allow="autoplay; encrypted-media"
+							allowfullscreen
+						></iframe>
+					</div>
+					<div class="chat-wrapper">
+						<div class="chat-messages" id="chatMessages">
+							<div class="chat-message">
+								<span class="user">Bot:</span> Добро пожаловать на научный
+								семинар!
+							</div>
+						</div>
+						<button class="donate-btn" id="donateBtn">
+							🌾 Поддержать проект
+						</button>
+						<div class="chat-input-wrap">
+							<button class="emoji-btn" id="emojiBtn">😊</button>
+							<input
+								type="text"
+								id="chatInput"
+								placeholder="Напишите вопрос..."
+							/>
+							<button id="chatSendBtn">Отправить</button>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+		<div class="toast-container" id="toastContainer"></div>
+
+		<script src="./js/main.js"></script>
+	</body>
+</html>
